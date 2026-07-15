@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Bar Da Villa — São Paulo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16130f;
+    --bg-2: #1e1811;
+    --bg-3: #251d14;
+    --line: #3a2f21;
+    --amber: #c9963f;
+    --amber-2: #e8b860;
+    --wine: #8c3a3a;
+    --cream: #efe6d3;
+    --muted: #a79a82;
+    --green: #8a9b5e;
+    --red: #b5544a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(201,150,63,0.08), transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(140,58,58,0.07), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; }
+  .mono{ font-family:'Space Mono', monospace; letter-spacing:0.02em; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:12px;
+    color:var(--amber);
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    background:rgba(22,19,15,0.7);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(58,47,33,0.6);
+  }
+  .nav-name{ font-family:'Fraunces', serif; font-size:19px; font-weight:600; color:var(--cream);}
+  .nav-name span{color:var(--amber);}
+  .nav-links{ display:flex; gap:28px; }
+  .nav-links a{
+    font-size:14px; color:var(--muted);
+    transition:color .2s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--amber-2);}
+  .nav-status{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:12px;
+    padding:6px 12px; border-radius:20px;
+    border:1px solid var(--line);
+  }
+  .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot.open{ background:var(--green); box-shadow:0 0 0 0 rgba(138,155,94,.6); animation:pulse-green 2s infinite; }
+  .dot.closed{ background:var(--red); box-shadow:0 0 0 0 rgba(181,84,74,.6); animation:pulse-red 2s infinite; }
+  @keyframes pulse-green{
+    0%{box-shadow:0 0 0 0 rgba(138,155,94,.55);}
+    70%{box-shadow:0 0 0 8px rgba(138,155,94,0);}
+    100%{box-shadow:0 0 0 0 rgba(138,155,94,0);}
+  }
+  @keyframes pulse-red{
+    0%{box-shadow:0 0 0 0 rgba(181,84,74,.55);}
+    70%{box-shadow:0 0 0 8px rgba(181,84,74,0);}
+    100%{box-shadow:0 0 0 0 rgba(181,84,74,0);}
+  }
+  @media(max-width:800px){ .nav-links{display:none;} }
+
+  /* ===== HERO ===== */
+  header.hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+    padding:120px 0 60px;
+    z-index:1;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:60px; align-items:end;
+  }
+  .hero-title{
+    font-size:clamp(48px, 8vw, 96px);
+    font-weight:600;
+    line-height:0.98;
+    color:var(--cream);
+  }
+  .hero-title em{ font-style:italic; font-weight:500; color:var(--amber-2); }
+  .hero-sub{
+    margin-top:22px; font-size:17px; color:var(--muted); max-width:440px; line-height:1.6;
+  }
+  .hero-side{
+    border-left:1px solid var(--line);
+    padding-left:32px;
+  }
+  .status-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px;
+  }
+  .status-line{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .status-word{ font-family:'Fraunces', serif; font-size:26px; font-weight:600; }
+  .status-word.open{ color:var(--green); }
+  .status-word.closed{ color:var(--red); }
+  .status-detail{ font-size:13px; color:var(--muted); margin-top:6px; }
+  .status-clock{
+    margin-top:16px; padding-top:16px; border-top:1px dashed var(--line);
+    font-family:'Space Mono', monospace; font-size:13px; color:var(--muted);
+    display:flex; justify-content:space-between;
+  }
+  .status-clock b{ color:var(--amber-2); font-weight:700; }
+
+  .hero-ctas{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Space Mono', monospace; font-size:13px; text-transform:uppercase; letter-spacing:.06em;
+    padding:14px 24px; border-radius:3px; border:1px solid var(--amber);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .25s;
+  }
+  .btn.primary{ background:var(--amber); color:#16130f; }
+  .btn.primary:hover{ background:var(--amber-2); border-color:var(--amber-2); }
+  .btn.ghost{ color:var(--cream); border-color:var(--line); }
+  .btn.ghost:hover{ border-color:var(--amber); color:var(--amber-2); }
+
+  @media(max-width:840px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-side{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:28px; }
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ position:relative; z-index:1; padding:100px 0; }
+  .sec-head{ margin-bottom:48px; max-width:600px; }
+  .sec-head h2{ font-size:clamp(32px,4vw,46px); font-weight:600; margin-top:10px; }
+  .divider{ height:1px; background:linear-gradient(90deg, var(--line), transparent); }
+
+  /* ===== MENU ===== */
+  .menu{ background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:40px; }
+  .tab{
+    font-family:'Space Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em;
+    padding:10px 18px; border-radius:20px; border:1px solid var(--line); color:var(--muted);
+    cursor:pointer; background:transparent; transition:all .2s;
+  }
+  .tab.active, .tab:hover{ border-color:var(--amber); color:var(--amber-2); }
+  .menu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0 48px; }
+  .menu-cat{ display:none; }
+  .menu-cat.active{ display:grid; grid-template-columns:1fr 1fr; gap:0 48px; grid-column:1/-1; }
+  .menu-item{
+    padding:20px 0; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:16px;
+  }
+  .menu-item-name{ font-family:'Fraunces', serif; font-size:18px; font-weight:600; }
+  .menu-item-desc{ font-size:13px; color:var(--muted); margin-top:4px; line-height:1.5; max-width:340px; }
+  .menu-item-price{ font-family:'Space Mono', monospace; color:var(--amber-2); white-space:nowrap; padding-top:2px; }
+  @media(max-width:760px){ .menu-cat.active{ grid-template-columns:1fr; } }
+
+  /* ===== LOCATION ===== */
+  .loc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .map-frame{
+    border:1px solid var(--line); border-radius:6px; overflow:hidden; height:420px;
+    filter:grayscale(0.3) sepia(0.15) contrast(1.05);
+  }
+  .map-frame iframe{ width:100%; height:100%; border:0; }
+  .info-row{ display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .info-row .k{ font-family:'Space Mono', monospace; font-size:12px; color:var(--amber); width:110px; flex-shrink:0; text-transform:uppercase; letter-spacing:.05em; padding-top:2px;}
+  .info-row .v{ color:var(--cream); font-size:15px; line-height:1.6; }
+  .hours-table{ width:100%; margin-top:6px; }
+  .hours-table tr{ border-bottom:1px solid var(--line); }
+  .hours-table td{ padding:9px 0; font-size:14px; }
+  .hours-table td:first-child{ color:var(--muted); text-transform:capitalize; }
+  .hours-table td:last-child{ text-align:right; font-family:'Space Mono', monospace; color:var(--cream); }
+  .hours-table tr.today td{ color:var(--amber-2); font-weight:600; }
+  @media(max-width:840px){ .loc-grid{ grid-template-columns:1fr; } .map-frame{height:300px;} }
+
+  /* ===== REVIEWS ===== */
+  .reviews-head{ display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:20px; }
+  .rating-big{ text-align:right; }
+  .rating-big .num{ font-family:'Fraunces', serif; font-size:56px; font-weight:600; color:var(--amber-2); line-height:1; }
+  .stars{ color:var(--amber); letter-spacing:2px; margin-top:6px; }
+  .review-scroll{
+    display:flex; gap:20px; overflow-x:auto; margin-top:40px; padding-bottom:16px;
+    scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+  }
+  .review-card{
+    background:var(--bg-2); border:1px solid var(--line); border-radius:6px;
+    padding:24px; min-width:290px; max-width:290px; flex-shrink:0;
+  }
+  .review-card .stars{ margin-bottom:12px; }
+  .review-card p{ font-size:14px; line-height:1.7; color:var(--cream); }
+  .review-card .who{ margin-top:16px; font-family:'Space Mono', monospace; font-size:12px; color:var(--muted); }
+
+  /* ===== FOOTER ===== */
+  footer{ padding:56px 0 40px; border-top:1px solid var(--line); }
+  .footer-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; align-items:center; }
+  .foot-name{ font-family:'Fraunces', serif; font-size:20px; }
+  .foot-links{ display:flex; gap:24px; font-size:13px; color:var(--muted); }
+  .foot-links a:hover{ color:var(--amber-2); }
+  .foot-bottom{ margin-top:32px; font-size:12px; color:var(--muted); font-family:'Space Mono', monospace; }
+
+  .note{
+    margin-top:60px; padding:16px 20px; border:1px dashed var(--line); border-radius:6px;
+    font-size:13px; color:var(--muted); background:var(--bg-2);
+  }
+  .note b{ color:var(--amber-2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Bar Da <span>Villa</span></div>
+  <div class="nav-links">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#local">Localização</a>
+    <a href="#avaliacoes">Avaliações</a>
+  </div>
+  <div class="nav-status">
+    <span class="dot" id="navDot"></span>
+    <span id="navStatusText">carregando…</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Boteco &amp; Petiscaria — São Paulo, SP</span>
+      <h1 class="hero-title">Restaurante<br><em>Bar Da Villa</em></h1>
+      <p class="hero-sub">Mesa posta, cerveja gelada e petisco na hora certa. Um cantinho de vizinhança pra encontrar os amigos, comer bem e ficar até tarde.</p>
+      <div class="hero-ctas">
+        <a href="#cardapio" class="btn primary">Ver cardápio</a>
+        <a href="#local" class="btn ghost">Como chegar</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="status-card">
+        <div class="status-line">
+          <span class="dot" id="heroDot"></span>
+          <span class="status-word" id="heroStatusWord">—</span>
+        </div>
+        <div class="status-detail" id="heroStatusDetail">verificando horário de funcionamento…</div>
+        <div class="status-clock">
+          <span>Brasilia agora</span>
+          <b id="liveClock">--:--</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Cardápio</span>
+      <h2>O que sobe da cozinha</h2>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="menuContent"></div>
+    <div class="note">
+      <b>Nota:</b> os pratos acima são os que aparecem nas fotos do cardápio do Google (prato do dia, sanduíche natural, café da tarde). Os preços ficaram como "consultar" — é só me passar os valores certos que eu atualizo no código.
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Localização &amp; horários</span>
+      <h2>Onde fica e quando abre</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps?q=-23.8439482,-46.7371246&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa - Restaurante Bar Da Villa"></iframe>
+      </div>
+      <div>
+        <div class="info-row">
+          <div class="k">Endereço</div>
+          <div class="v" id="addrText">R. Sônia, 701 — Jd. Progresso, São Paulo - SP, 04891-130</div>
+        </div>
+        <div class="info-row">
+          <div class="k">Telefone</div>
+          <div class="v"><a href="tel:+5511912318992" style="color:var(--amber-2);">(11) 91231-8992</a></div>
+        </div>
+        <div class="info-row">
+          <div class="k">Faixa de preço</div>
+          <div class="v">R$ 20–40 por pessoa</div>
+        </div>
+        <div class="info-row">
+          <div class="k">Rota</div>
+          <div class="v"><a href="https://www.google.com/maps/dir/?api=1&destination=-23.8439482,-46.7371246" target="_blank" style="color:var(--amber-2); border-bottom:1px solid var(--amber);">Abrir rota no Google Maps →</a></div>
+        </div>
+        <table class="hours-table" id="hoursTable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" style="background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div class="sec-head" style="margin-bottom:0;">
+        <span class="eyebrow">Avaliações</span>
+        <h2>O que dizem os clientes</h2>
+      </div>
+      <div class="rating-big">
+        <div class="num">4.6</div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">baseado em avaliações de exemplo</div>
+      </div>
+    </div>
+    <div class="review-scroll" id="reviewScroll"></div>
+    <div class="note">
+      <b>Nota:</b> pelo mesmo motivo do cardápio, não consegui puxar as avaliações reais do Google. Os depoimentos acima são fictícios, só pra mostrar o layout — me manda os prints ou o link das avaliações reais que eu troco pelo conteúdo verdadeiro.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="foot-name">Bar Da <span style="color:var(--amber);">Villa</span></div>
+      <div class="foot-links">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#local">Localização</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=-23.8439482,-46.7371246" target="_blank">Como chegar</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Restaurante Bar Da Villa — São Paulo, SP</div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   EDITE AQUI — dados do restaurante
+   ========================================================= */
+
+// Horário de funcionamento. 0 = domingo ... 6 = sábado.
+// Cada dia pode ter uma ou mais faixas (ex: almoço e jantar).
+// Deixe [] para "fechado" no dia.
+const HOURS = {
+  0: [["11:00","17:00"]],        // domingo
+  1: [["08:00","22:00"]],        // segunda
+  2: [["08:00","22:00"]],        // terça
+  3: [["08:00","22:00"]],        // quarta
+  4: [["08:00","22:00"]],        // quinta
+  5: [["08:00","22:00"]],        // sexta
+  6: [["08:00","22:00"]],        // sábado
+};
+const DAY_NAMES = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const TIMEZONE = "America/Sao_Paulo";
+
+const MENU = {
+  "Pratos do dia": [
+    {name:"Strogonoff de frango", desc:"Servido com arroz branco, farofa e batata palha.", price:"consultar"},
+    {name:"Macarronada com frango assado", desc:"Molho da casa, acompanha frango assado e salada.", price:"consultar"},
+    {name:"Prato feito da casa", desc:"Arroz, feijão, farofa, salada e proteína do dia — a proteína muda diariamente.", price:"consultar"},
+  ],
+  "Lanches": [
+    {name:"Sanduíche natural", desc:"Pão integral, recheio fresco e salada.", price:"consultar"},
+    {name:"Café da tarde", desc:"Café coado acompanhado de pão de queijo e rosca caseira.", price:"consultar"},
+  ],
+  "Bebidas": [
+    {name:"Cerveja", desc:"Opções geladas no balcão, incluindo versão zero álcool.", price:"consultar"},
+    {name:"Café / refrigerante", desc:"Café coado, refrigerantes e sucos.", price:"consultar"},
+  ],
+};
+
+const REVIEWS = [
+  {stars:5, text:"Ambiente muito gostoso, atendimento atencioso e petiscos bem servidos.", who:"— exemplo de avaliação"},
+  {stars:4, text:"Comida boa e chopp geladinho. Fica cheio no fim de semana, então vale reservar.", who:"— exemplo de avaliação"},
+  {stars:5, text:"Picanha na pedra excelente e preço justo. Clima agradável pra ir com a família.", who:"— exemplo de avaliação"},
+  {stars:4, text:"Ótimo pra happy hour com os amigos, música ao vivo animou a noite.", who:"— exemplo de avaliação"},
+];
+
+/* =========================================================
+   Fim da área editável
+   ========================================================= */
+
+function getSaoPauloParts(){
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIMEZONE, hour12:false,
+    weekday:"short", hour:"2-digit", minute:"2-digit"
+  });
+  const parts = fmt.formatToParts(new Date());
+  const map = {};
+  parts.forEach(p => map[p.type] = p.value);
+  const weekdayMap = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return {
+    day: weekdayMap[map.weekday],
+    hour: parseInt(map.hour,10),
+    minute: parseInt(map.minute,10),
+  };
+}
+
+function toMinutes(hhmm){
+  const [h,m] = hhmm.split(":").map(Number);
+  return h*60+m;
+}
+
+function computeStatus(){
+  const {day, hour, minute} = getSaoPauloParts();
+  const nowMin = hour*60+minute;
+
+  // checa hoje, considerando faixas que passam da meia-noite
+  const ranges = HOURS[day] || [];
+  for(const [start,end] of ranges){
+    let s = toMinutes(start), e = toMinutes(end);
+    if(e <= s){ // vira a noite
+      if(nowMin >= s || nowMin < e) return {open:true, until:end};
+    } else {
+      if(nowMin >= s && nowMin < e) return {open:true, until:end};
+    }
+  }
+
+  // checa se ontem tinha uma faixa que ainda está aberta (vira madrugada)
+  const yestDay = (day+6)%7;
+  const yestRanges = HOURS[yestDay] || [];
+  for(const [start,end] of yestRanges){
+    let s = toMinutes(start), e = toMinutes(end);
+    if(e <= s && nowMin < e) return {open:true, until:end};
+  }
+
+  // fechado — encontra próxima abertura
+  for(let i=0;i<8;i++){
+    const d = (day+i)%7;
+    const ranges2 = HOURS[d] || [];
+    for(const [start] of ranges2){
+      if(i===0 && toMinutes(start) <= nowMin) continue;
+      return {open:false, nextDay:DAY_NAMES[d], nextStart:start, isToday:i===0};
+    }
+  }
+  return {open:false};
+}
+
+function renderStatus(){
+  const st = computeStatus();
+  const dots = [document.getElementById("navDot"), document.getElementById("heroDot")];
+  const heroWord = document.getElementById("heroStatusWord");
+  const heroDetail = document.getElementById("heroStatusDetail");
+  const navText = document.getElementById("navStatusText");
+
+  if(st.open){
+    dots.forEach(d=>{d.className="dot open";});
+    heroWord.textContent = "Aberto agora";
+    heroWord.className = "status-word open";
+    heroDetail.textContent = "Fecha às " + st.until + " (horário de Brasilia)";
+    navText.textContent = "Aberto agora";
+  } else {
+    dots.forEach(d=>{d.className="dot closed";});
+    heroWord.textContent = "Fechado agora";
+    heroWord.className = "status-word closed";
+    if(st.nextStart){
+      const when = st.isToday ? "hoje" : st.nextDay;
+      heroDetail.textContent = "Abre " + when + " às " + st.nextStart;
+    } else {
+      heroDetail.textContent = "Confira os horários abaixo";
+    }
+    navText.textContent = "Fechado";
+  }
+}
+
+function renderClock(){
+  const {hour, minute} = getSaoPauloParts();
+  const hh = String(hour).padStart(2,"0");
+  const mm = String(minute).padStart(2,"0");
+  document.getElementById("liveClock").textContent = hh+":"+mm;
+}
+
+function renderHoursTable(){
+  const {day} = getSaoPauloParts();
+  const table = document.getElementById("hoursTable");
+  table.innerHTML = "";
+  for(let i=0;i<7;i++){
+    const tr = document.createElement("tr");
+    if(i===day) tr.classList.add("today");
+    const ranges = HOURS[i] || [];
+    const text = ranges.length ? ranges.map(r=>r[0]+" – "+r[1]).join(" · ") : "fechado";
+    tr.innerHTML = "<td>"+DAY_NAMES[i]+"</td><td>"+text+"</td>";
+    table.appendChild(tr);
+  }
+}
+
+function renderMenu(){
+  const tabsEl = document.getElementById("tabs");
+  const contentEl = document.getElementById("menuContent");
+  const cats = Object.keys(MENU);
+
+  cats.forEach((cat, idx)=>{
+    const tab = document.createElement("button");
+    tab.className = "tab" + (idx===0 ? " active" : "");
+    tab.textContent = cat;
+    tab.onclick = () => {
+      document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+      tab.classList.add("active");
+      document.querySelectorAll(".menu-cat").forEach(c=>c.classList.remove("active"));
+      document.getElementById("cat-"+idx).classList.add("active");
+    };
+    tabsEl.appendChild(tab);
+
+    const catDiv = document.createElement("div");
+    catDiv.className = "menu-cat" + (idx===0 ? " active" : "");
+    catDiv.id = "cat-"+idx;
+    MENU[cat].forEach(item=>{
+      const row = document.createElement("div");
+      row.className = "menu-item";
+      row.innerHTML = `<div><div class="menu-item-name">${item.name}</div><div class="menu-item-desc">${item.desc}</div></div><div class="menu-item-price">${item.price}</div>`;
+      catDiv.appendChild(row);
+    });
+    contentEl.appendChild(catDiv);
+  });
+}
+
+function renderReviews(){
+  const el = document.getElementById("reviewScroll");
+  REVIEWS.forEach(r=>{
+    const card = document.createElement("div");
+    card.className = "review-card";
+    card.innerHTML = `<div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div><p>${r.text}</p><div class="who">${r.who}</div>`;
+    el.appendChild(card);
+  });
+}
+
+renderMenu();
+renderReviews();
+renderHoursTable();
+renderStatus();
+renderClock();
+setInterval(()=>{renderStatus(); renderClock();}, 30000);
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
